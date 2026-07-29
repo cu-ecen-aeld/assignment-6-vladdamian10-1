@@ -29,7 +29,7 @@ TARGET_LDFLAGS += "-pthread -lrt"
 # Start-stop script implementation in yocto
 inherit update-rc.d
 INITSCRIPT_PACKAGES="${PN}"
-INITSCRIPT_NAME:{PN}="aesdsocket-start-stop.sh"
+INITSCRIPT_NAME:${PN}="aesdsocket-start-stop.sh"
 INITSCRIPT_PARAMS:${PN} = "start 99 5 ."
 
 do_configure () {
@@ -51,5 +51,5 @@ do_install () {
 	install -d ${D}${bindir}
 	install -d ${D}${sysconfdir}/init.d
 	install -m 0755 ${S}/aesdsocket ${D}${bindir}/aesdsocket
-	install -m 0755 ${S}/aesdsocket-start-stop.sh ${D}/${sysconfdir}/init.d
+	install -m 0755 ${S}/aesdsocket-start-stop.sh ${D}${sysconfdir}/init.d
 }
