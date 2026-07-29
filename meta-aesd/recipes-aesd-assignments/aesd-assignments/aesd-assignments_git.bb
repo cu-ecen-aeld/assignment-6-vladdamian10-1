@@ -23,7 +23,14 @@ FILES:${PN} += "${bindir}/aesdsocket-start-stop.sh"
 FILES:${PN} += "${sysconfdir}/init.d/aesdsocket-start-stop.sh"
 # TODO: customize these as necessary for any libraries you need for your application
 # (and remove comment)
-#TARGET_LDFLAGS += "-pthread -lrt"
+TARGET_LDFLAGS += "-pthread -lrt"
+
+
+# Start-stop script implementation in yocto
+inherit update-rc.d
+INITSCRIPT_PACKAGES="${PN}"
+INITSCRIPT_NAME:{PN}="aesdsocket-start-stop.sh"
+INITSCRIPT_PARAMS:${PN} = "start 99 5 ."
 
 do_configure () {
 	:
